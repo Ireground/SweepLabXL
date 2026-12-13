@@ -1003,9 +1003,9 @@ SweepLabXLEditor::SweepLabXLEditor (SweepLabXLProcessor& p) : AudioProcessorEdit
             addCombo (src, "colour", "Colour", { 12, row[2] + 6, 128, 42 });
             addCombo (src, "channels", "Channels", { 150, row[2] + 6, 128, 42 });
         }
-        addCombo (flt, "type", "Type", { 10, 30, 124, 24 }, false)->box.setTooltip ("Filter type");
-        addCombo (flt, "mode", "Mode", { 138, 30, 76, 24 }, false)->box.setTooltip ("Low-pass / high-pass / band-pass");
-        addCombo (flt, "slope", "Slope", { 218, 30, laneW - 228, 24 }, false)->box.setTooltip ("Slope");
+        addCombo (flt, "type", "Type", { 8, 30, 112, 24 }, false)->box.setTooltip ("Filter type");
+        addCombo (flt, "mode", "Mode", { 123, 30, 96, 24 }, false)->box.setTooltip ("Low-pass / high-pass / band-pass");
+        addCombo (flt, "slope", "Slope", { 222, 30, laneW - 230, 24 }, false)->box.setTooltip ("Slope");
         const char* fk[][2] = { { "freq", "Frequency" }, { "res", "Resonance" }, { "drive", "Drive" }, { "mix", "Mix" } };
         for (int i = 0; i < 4; ++i) addKnob (flt, fk[i][0], fk[i][1], col[i], 58);
     }
@@ -1089,7 +1089,7 @@ void SweepLabXLEditor::Content::paint (Graphics& g)
     g.setFont (uiFont (22.0f, true));
     g.drawText ("SweepLab", 14, 0, 160, 50, Justification::centredLeft);
     g.setColour (Pal::gold);
-    g.drawText ("XL", 116, 0, 40, 50, Justification::centredLeft);
+    g.drawText ("XL", 14 + roundToInt (GlyphArrangement::getStringWidth (uiFont (22.0f, true), "SweepLab")) + 5, 0, 40, 50, Justification::centredLeft);
     g.setColour (Pal::dim);
     g.setFont (uiFont (11.5f));
     g.drawText (ed.presetName, 318, 13, 150, 24, Justification::centredLeft, true);
