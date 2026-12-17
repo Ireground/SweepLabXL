@@ -1146,10 +1146,12 @@ void SweepLabXLEditor::Content::paint (Graphics& g)
 
     g.setColour (Pal::title);
     g.setFont (uiFont (22.0f, true));
-    g.drawText ("SweepLab", 14, 0, 160, 50, Justification::centredLeft);
+    g.drawText ("SweepLab", 14, 4, 160, 28, Justification::centredLeft);
     g.setColour (Pal::gold);
-    g.drawText ("XL", 14 + roundToInt (GlyphArrangement::getStringWidth (uiFont (22.0f, true), "SweepLab")) + 5, 0, 40, 50, Justification::centredLeft);
+    g.drawText ("XL", 14 + roundToInt (GlyphArrangement::getStringWidth (uiFont (22.0f, true), "SweepLab")) + 5, 4, 40, 28, Justification::centredLeft);
     g.setColour (Pal::dim);
+    g.setFont (uiFont (10.5f));
+    g.drawText ("v" JucePlugin_VersionString, 15, 31, 100, 13, Justification::centredLeft);
     g.setFont (uiFont (11.5f));
     g.drawText (ed.presetName, 318, 13, 150, 24, Justification::centredLeft, true);
 
