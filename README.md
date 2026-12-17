@@ -14,6 +14,9 @@ The "I have a few minutes" transition synth (VST3 instrument), between SweepLab 
 - Both lanes 2 start switched off.
 - Every lane plays only while MIDI notes are held.
 
+## Skins
+**Theme** (top right) switches between Midnight, Silver, Graphite and Simple, with brightness, accent colour, background tint and tint strength for each skin. The choice is shared with the other Ireground plugins.
+
 ## Copy / paste
 - Right-click a lane's title, or its filter's title, then choose **Copy**.
 - On another lane of the same kind, choose **Paste**. **Paste with macro assignments** also copies which macros move that lane.

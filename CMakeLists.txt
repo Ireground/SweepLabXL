@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(SweepLabXL VERSION 1.0.0)
+project(SweepLabXL VERSION 1.1.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -32,7 +32,7 @@ juce_add_plugin(SweepLabXL
 target_sources(SweepLabXL PRIVATE
     Source/PluginProcessor.cpp
     Source/Presets.cpp
-    Source/PluginEditor.cpp)
+    Source/PluginEditor.cpp Source/ThemePanel.cpp)
 
 target_compile_definitions(SweepLabXL PUBLIC
     JUCE_WEB_BROWSER=0
@@ -53,7 +53,7 @@ target_link_libraries(SweepLabXL
 # Offline test tool (not built on GitHub): renders audio through the processor for the aliasing / auto-run checks
 if(SWEEPLABXL_TESTS)
     juce_add_console_app(SweepLabXLTest PRODUCT_NAME "SweepLabXLTest")
-    target_sources(SweepLabXLTest PRIVATE Tests/RenderTest.cpp Source/PluginProcessor.cpp Source/Presets.cpp Source/PluginEditor.cpp)
+    target_sources(SweepLabXLTest PRIVATE Tests/RenderTest.cpp Source/PluginProcessor.cpp Source/Presets.cpp Source/PluginEditor.cpp Source/ThemePanel.cpp)
     target_compile_definitions(SweepLabXLTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JucePlugin_Build_Standalone=0
         JucePlugin_Name="SweepLabXL" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1 JucePlugin_ProducesMidiOutput=0
         JucePlugin_IsMidiEffect=0 JUCE_STANDALONE_APPLICATION=1)

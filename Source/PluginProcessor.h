@@ -122,7 +122,10 @@ private:
     std::array<sl::FilterLane, sl::numLanes> filters;      // per lane
     std::array<sl::Lfo, sl::numModules> lfos;
     sl::Cascade cascade;
-    std::vector<float> eff;
+    std::vector<float> eff, glided;        // glided: filter knobs on their way to a new value
+    std::vector<char> filterKnob;
+    float glideK = 1.0f;
+    bool gliding = false;
 
     std::array<bool, 128> keyDown {};
     int heldCount = 0;

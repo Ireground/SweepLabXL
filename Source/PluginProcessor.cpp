@@ -216,6 +216,15 @@ void SweepLabXLProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     keyDown.fill (false);
     heldCount = 0;
     sweepState = 0;
+    filterKnob.assign (modParams.size(), 0);
+    glided.assign (modParams.size(), 0.0f);
+    for (size_t i = 0; i < modParams.size(); ++i)
+    {
+        const auto id = modParams[i]->getParameterID();
+        for (auto* k : { "_freq", "_res", "_drive", "_mix" }) if (id.endsWith (k)) filterKnob[i] = 1;
+    }
+    glideK = (float) (1.0 - std::exp (-(double) chunk / (0.015 * sampleRate)));
+    gliding = false;
     outGain.reset (sampleRate, 0.03);
     const float vdb = pc.volume->load();
     outGain.setCurrentAndTargetValue (vdb <= -35.9f ? 0.0f : Decibels::decibelsToGain (vdb));
@@ -407,9 +416,17 @@ void SweepLabXLProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& 
             float norm;
             if (a < 0) norm = modParams[i]->getValue();
             else { const float lo = assigns[i].lo.load(), hi = assigns[i].hi.load(); norm = lo + (hi - lo) * mv[a]; }
+            if (filterKnob[i])
+            {
+                // a filter knob moved by hand, a macro or automation arrives in steps: glide over about 15 ms, or a sweep sounds grainy.
+                // The LFOs are added later and stay quick.
+                if (gliding) norm = glided[i] + (norm - glided[i]) * (len == chunk ? glideK : 1.0f - std::pow (1.0f - glideK, (float) len / (float) chunk));
+                glided[i] = norm;
+            }
             eff[i] = modParams[i]->convertFrom0to1 (jlimit (0.0f, 1.0f, norm));
             effNorm[i].store (norm, std::memory_order_relaxed);
         }
+        gliding = true;
 
         //== LFOs
         float lv[numModules];
